@@ -1,0 +1,6 @@
+"metric","statistical_target","interpretation","expected_advantage"
+"MSE","Conditional mean / squared-error accuracy","Penalizes large point errors quadratically","LSQ is aligned with this criterion"
+"MAE","Conditional median / absolute-error accuracy","Penalizes point errors linearly","LAD is aligned with this criterion"
+"WIS","Full predictive distribution","Balances interval calibration and sharpness across levels","Depends on point fit and uncertainty method"
+"Coverage","Calibration of predictive intervals","Fraction of observations contained in the stated interval","Depends on uncertainty calibration"
+"Interval width","Sharpness of predictive intervals","Average width of the stated interval","Narrower is better only when coverage remains adequate"

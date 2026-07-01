@@ -1,0 +1,13 @@
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+*.Rproj
+.DS_Store
+Thumbs.db
+cluster_logs/
+output/checkpoints/
+output/task_results/simulation/
+output/tables/simulation_replications.csv
+*.tar.gz
+*.zip

@@ -1,0 +1,6 @@
+"analysis_component","rule"
+"Base seed","20260627"
+"Simulation replication","Deterministic function of base seed, condition ID, and replication ID"
+"Rolling-origin task","Deterministic function of base seed, task ID, and forecast origin"
+"Fixed-origin bootstrap","Deterministic function of base seed, task ID, bootstrap method, and replication ID"
+"Identifiability profiles","Deterministic function of base seed, task ID, profile parameter, and grid index"

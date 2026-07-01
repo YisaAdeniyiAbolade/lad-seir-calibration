@@ -1,0 +1,8 @@
+"singular_value_index","scaled_singular_value","relative_to_largest","task_id","scenario","driver","loss"
+1,18744210.8200719,1,8,"scenario4","exponential","LAD"
+2,52738.212918815,0.00281357339741085,8,"scenario4","exponential","LAD"
+3,3869.39998405179,0.000206431736240841,8,"scenario4","exponential","LAD"
+4,176.60974202551,9.42209537231574e-06,8,"scenario4","exponential","LAD"
+5,21.5959371084943,1.15213904259809e-06,8,"scenario4","exponential","LAD"
+6,0.302233323603013,1.61240890056236e-08,8,"scenario4","exponential","LAD"
+7,0.0453923115145183,2.42167098685802e-09,8,"scenario4","exponential","LAD"

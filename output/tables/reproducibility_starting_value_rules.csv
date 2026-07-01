@@ -1,0 +1,6 @@
+"rule","description"
+"Shared starts","LAD and LSQ receive the same feasible starts within every paired simulation comparison."
+"First start","Biologically motivated values clipped to the configured bounds."
+"Additional starts","Independent draws over the parameter bounds; positive parameters are sampled on a log scale."
+"Bootstrap starts","Warm start at the original estimate plus additional feasible draws."
+"Fixed-rate sensitivity","sigma and gamma fixed at Ebola-informed values; all remaining parameters re-estimated."

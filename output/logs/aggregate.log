@@ -1,0 +1,4 @@
+[2026-06-30 04:21:36] Analysis stage: aggregate 
+[2026-06-30 04:21:36] Parallel workers: 4 
+[2026-06-30 04:22:15] Aggregation complete. Final tables and figures are in output/tables and output/figures. 
+[2026-06-30 04:22:15] Stage completed successfully. 

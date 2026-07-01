@@ -1,0 +1,2 @@
+"driver","loss","number_of_free_parameters","effective_rank","largest_scaled_singular_value","smallest_scaled_singular_value","scaled_condition_number","log10_condition_number","task_id","scenario"
+"logistic_decline","LSQ",8,6,3570103.29239092,0.0115283908195689,309679238.695728,8.49091209065832,21,"scenario1"

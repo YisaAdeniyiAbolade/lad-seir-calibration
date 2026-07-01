@@ -1,0 +1,2 @@
+"driver","loss","number_of_free_parameters","effective_rank","largest_scaled_singular_value","smallest_scaled_singular_value","scaled_condition_number","log10_condition_number","task_id","scenario"
+"cosine","LAD",7,7,318804.467696028,13.9517203154572,22850.5489278496,4.3588966373806,1,"scenario1"

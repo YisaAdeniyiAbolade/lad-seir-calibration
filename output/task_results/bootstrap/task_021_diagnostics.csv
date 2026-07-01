@@ -1,0 +1,5 @@
+"task_id","scenario","driver","loss","bootstrap_method","optimizer_convergence","successful_bootstrap_refit_fraction","bootstrap_replications","meets_minimum_success_fraction"
+21,"scenario1","logistic_decline","LSQ","iid_residual",0,1,2000,TRUE
+21,"scenario1","logistic_decline","LSQ","wild",0,0.999,1000,TRUE
+21,"scenario1","logistic_decline","LSQ","moving_block",0,0.999,1000,TRUE
+21,"scenario1","logistic_decline","LSQ","negative_binomial",0,1,2000,TRUE

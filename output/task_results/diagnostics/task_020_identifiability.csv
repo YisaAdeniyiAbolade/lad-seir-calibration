@@ -1,0 +1,2 @@
+"driver","loss","number_of_free_parameters","effective_rank","largest_scaled_singular_value","smallest_scaled_singular_value","scaled_condition_number","log10_condition_number","task_id","scenario"
+"exponential","LSQ",7,7,672276.995498236,0.0206952761499067,32484562.6909534,7.51167702464351,20,"scenario4"

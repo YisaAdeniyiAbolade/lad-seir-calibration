@@ -1,0 +1,5 @@
+"task_id","scenario","driver","loss","bootstrap_method","optimizer_convergence","successful_bootstrap_refit_fraction","bootstrap_replications","meets_minimum_success_fraction"
+17,"scenario1","exponential","LSQ","iid_residual",0,1,2000,TRUE
+17,"scenario1","exponential","LSQ","wild",0,1,1000,TRUE
+17,"scenario1","exponential","LSQ","moving_block",0,1,1000,TRUE
+17,"scenario1","exponential","LSQ","negative_binomial",0,1,2000,TRUE
