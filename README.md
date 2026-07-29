@@ -1,6 +1,18 @@
 # ladseir: Robust LAD and LSQ Calibration of Time-Varying SEIR Models
 
 [![R CMD check](https://github.com/YisaAdeniyiAbolade/lad-seir-calibration/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/YisaAdeniyiAbolade/lad-seir-calibration/actions/workflows/R-CMD-check.yaml)
+[![Launch live app](https://img.shields.io/badge/Launch-Live%20App-2ea44f?logo=posit&logoColor=white)](https://019fabd0-6dc7-b38d-7605-290af14e8ceb.share.connect.posit.cloud/)
+[![Shiny source](https://img.shields.io/badge/Shiny-App%20Source-0969da?logo=github&logoColor=white)](https://github.com/YisaAdeniyiAbolade/ladseir-shiny)
+
+## Interactive Shiny application
+
+Explore the LAD-SEIR methodology through the hosted interactive application:
+
+**[Launch the LAD-SEIR Interactive Calibration and Forecasting Laboratory](https://019fabd0-6dc7-b38d-7605-290af14e8ceb.share.connect.posit.cloud/)**
+
+The application supports data exploration, LAD and LSQ calibration, paired sensitivity analysis, simulation, forecasting, predictive intervals, and reproducible downloads.
+
+**[View the Shiny application source code](https://github.com/YisaAdeniyiAbolade/ladseir-shiny)**
 
 `ladseir` is an R package and reproducibility repository for calibrating time-varying susceptible-exposed-infectious-removed (SEIR) models to reporting-interval incidence. The software supports least absolute deviations (LAD) and least squares (LSQ), constrained multistart optimization, simulation, forecasting, predictive intervals, and diagnostic analysis.
 
