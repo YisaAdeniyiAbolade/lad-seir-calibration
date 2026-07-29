@@ -1,0 +1,26 @@
+# Generated for ladseir 0.1.0
+
+S3method(coef,ladseir_fit)
+S3method(fitted,ladseir_fit)
+S3method(plot,ladseir_fit)
+S3method(predict,ladseir_fit)
+S3method(print,ladseir_comparison)
+S3method(print,ladseir_fit)
+S3method(print,ladseir_settings)
+S3method(print,summary.ladseir_fit)
+S3method(residuals,ladseir_fit)
+S3method(summary,ladseir_fit)
+
+export(compare_lad_lsq)
+export(fit_lad_seir)
+export(forecast_lad_seir)
+export(ladseir_example_data)
+export(ladseir_settings)
+export(simulate_ladseir)
+import(graphics)
+import(grDevices)
+import(parallel)
+import(stats)
+import(tools)
+import(utils)
+

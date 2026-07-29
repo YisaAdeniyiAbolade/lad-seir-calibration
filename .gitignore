@@ -11,3 +11,7 @@ output/task_results/simulation/
 output/tables/simulation_replications.csv
 *.tar.gz
 *.zip
+ladseir.Rcheck/
+check/
+.Rcheck/
+docs/

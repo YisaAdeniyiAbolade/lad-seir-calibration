@@ -1,72 +1,149 @@
-# LAD versus LSQ calibration of time-varying SEIR models
+# ladseir: Robust LAD and LSQ Calibration of Time-Varying SEIR Models
 
-This repository contains the **R code, released RAPIDD scenario data, analysis settings, seed scheme, final tables, figures, and supporting results** for the manuscript on least absolute deviations (LAD) versus least squares (LSQ) calibration of time-varying SEIR models.
+[![R CMD check](https://github.com/YisaAdeniyiAbolade/lad-seir-calibration/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/YisaAdeniyiAbolade/lad-seir-calibration/actions/workflows/R-CMD-check.yaml)
 
-LAD is used here as a robustness and sensitivity-analysis option, not as a universal replacement for LSQ. The study evaluates when changing residual weighting materially affects SEIR calibration and short-horizon forecasts under controlled reporting anomalies and in four synthetic RAPIDD Ebola forecasting scenarios.
+`ladseir` is an R package and reproducibility repository for calibrating time-varying susceptible-exposed-infectious-removed (SEIR) models to reporting-interval incidence. The software supports least absolute deviations (LAD) and least squares (LSQ), constrained multistart optimization, simulation, forecasting, predictive intervals, and diagnostic analysis.
 
-## Repository contents
+The repository provides two integrated components:
 
-- `R/` — SEIR model, calibration losses, optimization, baselines, bootstrap methods, diagnostics, simulations, applied analysis, figures, and aggregation.
-- `cluster/` — Slurm array scripts used for the full Alliance cluster run.
-- `data/ebola_scenarios/` — four released weekly synthetic RAPIDD Ebola scenarios.
-- `analysis_settings.R` — all design parameters, bounds, seeds, bootstrap sizes, origins, horizons, and output paths.
-- `run_analysis.R` — sequential or stage-specific analysis entry point.
-- `output/tables/` — final summarized simulation, rolling-origin, uncertainty, identifiability, sensitivity, and reproducibility tables.
-- `output/figures/` — all generated manuscript and supplementary figures.
-- `output/task_results/` — task-level rolling-origin, bootstrap, and diagnostic outputs.
-- `output/logs/` — completion status and representative session/settings records.
-- `REPRODUCIBILITY.md` — exact instructions for local and Slurm execution.
-- `RESULTS_GUIDE.md` — a guide to the principal output files.
+1. an installable R package for applying the LAD-SEIR methodology; and
+2. the complete code, settings, data, summarized outputs, and cluster workflow used for the accompanying manuscript.
 
-## Full replication-level results
+LAD is implemented as a robustness and sensitivity-analysis criterion. LAD and LSQ are evaluated under identical computational settings when paired comparisons are requested.
 
-The complete Monte Carlo replication-level output is distributed as the GitHub Release asset **`LAD_SEIR_full_replication_results.zip`** because the concatenated CSV exceeds GitHub's 100 MB per-file limit. The main repository contains all summarized results used in the manuscript and the complete code needed to regenerate the raw files.
+## Installation
 
-## Quick start
+Install the package directly from GitHub:
 
-Requirements:
+```r
+install.packages("remotes")
+remotes::install_github("YisaAdeniyiAbolade/lad-seir-calibration")
+```
 
-- R 4.5.0 or a compatible recent R release
-- R package `deSolve`
+Load the package:
 
-Install the package:
+```r
+library(ladseir)
+```
+
+## Example
+
+The package includes the four released synthetic RAPIDD Ebola scenarios analyzed in the manuscript.
+
+```r
+library(ladseir)
+
+data <- ladseir_example_data(1)
+training <- data[1:20, ]
+
+settings <- ladseir_settings(
+  population = 4499621,
+  starting_values = 3,
+  maximum_iterations = 1000
+)
+
+fit <- fit_lad_seir(
+  observed = training$cases,
+  interval_end_times = training$interval_end_time,
+  driver = "logistic_decline",
+  loss = "LAD",
+  settings = settings,
+  seed = 20260627
+)
+
+fit
+summary(fit)
+forecast_lad_seir(fit, horizon = 3, draws = 500, seed = 20260627)
+```
+
+A paired LAD-LSQ comparison uses the same multistart values for both criteria:
+
+```r
+comparison <- compare_lad_lsq(
+  observed = training$cases,
+  interval_end_times = training$interval_end_time,
+  driver = "logistic_decline",
+  settings = settings,
+  seed = 20260627
+)
+
+comparison
+```
+
+## Package interface
+
+- `ladseir_settings()` configures population size, ODE tolerances, optimization starts, and iteration limits.
+- `fit_lad_seir()` fits one LAD or LSQ model.
+- `compare_lad_lsq()` fits LAD and LSQ using identical starting values.
+- `forecast_lad_seir()` generates future mean incidence and predictive intervals.
+- `simulate_ladseir()` simulates reporting-interval incidence.
+- `ladseir_example_data()` loads one of the four bundled RAPIDD scenarios.
+
+Supported transmission families are cosine turning-point, exponential, and logistic decline. Standard methods are provided for `print()`, `summary()`, `coef()`, `fitted()`, `residuals()`, `predict()`, and `plot()`.
+
+## Reproducing the manuscript analyses
+
+Install the analysis dependencies:
 
 ```bash
 Rscript install_packages.R
 ```
 
-Run the complete analysis sequentially:
+Run the sequential workflow from the repository root:
 
 ```bash
 Rscript run_analysis.R
 ```
 
-The full 60-condition, 1,000-replication analysis is computationally intensive. The Slurm workflow used for the manuscript is:
+The full analysis comprises 60 simulation conditions with 1,000 replications per condition, rolling-origin forecasting, bootstrap uncertainty analysis, identifiability diagnostics, and output aggregation. The Slurm workflow used for full-scale execution is:
 
 ```bash
 bash cluster/submit_cluster.sh
 ```
 
-See [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) for stage-specific execution, output verification, and seed details.
+Detailed execution instructions are provided in [REPRODUCIBILITY.md](REPRODUCIBILITY.md). The principal manuscript outputs are indexed in [RESULTS_GUIDE.md](RESULTS_GUIDE.md).
 
-## Main analysis components
+## Repository organization
 
-1. Phase-aware Monte Carlo forecasts at early growth, near peak, early decline, and late decline, with horizons 1, 3, 5, and 10.
-2. Five reporting mechanisms: clean negative-binomial observations, isolated positive spikes, backlog release, temporary underreporting with delayed release, and serially correlated reporting error.
-3. Cosine turning-point, exponential, and logistic-decline transmission specifications.
-4. Rolling-origin evaluation of four synthetic RAPIDD scenarios at endpoints 15–35 and horizons 1–5.
-5. Naive and recent-window exponential-growth baselines.
-6. IID residual, wild residual, moving-block residual, and negative-binomial parametric uncertainty procedures.
-7. Sensitivity singular values, condition numbers, profile objectives, and fixed-rate sensitivity analyses.
+- `R/` contains the package implementation and reusable statistical functions.
+- `man/`, `tests/`, `vignettes/`, `DESCRIPTION`, and `NAMESPACE` define and validate the R package.
+- `data/ebola_scenarios/` contains the released analysis datasets.
+- `inst/extdata/` contains package-accessible copies of the RAPIDD scenarios.
+- `analysis_settings.R`, `run_analysis.R`, and `cluster/` define the manuscript workflow.
+- `output/` contains the manuscript tables, figures, diagnostics, task-level results, and execution records.
+- `scripts/` contains package validation and smoke-test utilities.
 
-## Reproducibility status
+## Validation
 
-The archived cluster run completed all 60 simulation conditions and the rolling-origin, bootstrap, diagnostic, and aggregation stages successfully. The completion record is in `output/logs/run_status.txt`.
+The repository includes automated unit tests, numerical smoke tests, and GitHub Actions checks for Windows, macOS, and Linux.
 
-## Data and code availability
+On Windows PowerShell:
 
-All released data and reproducible analysis code are provided in this repository. Complete replication-level Monte Carlo results are attached to the repository's Releases page. No confidential or individually identifiable data are used.
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\validate_package_windows.ps1
+```
 
-## Contact
+On macOS or Linux:
 
-Yisa Adeniyi Abolade
+```bash
+Rscript install_packages.R --development
+Rscript scripts/validate_package.R
+```
+
+The validator builds the source package, runs `R CMD check`, installs the package into an isolated temporary library, and executes synthetic and RAPIDD analyses spanning all three transmission families.
+
+## Reproducibility records
+
+The repository includes all summarized results reported in the manuscript and the complete code, settings, data, and deterministic seed scheme required to regenerate the full replication-level output. The replication-level simulation file is generated by the supplied simulation and aggregation workflow and is excluded from ordinary Git history because it exceeds GitHub's per-file size limit.
+
+## Citation
+
+Package citation information is available in R:
+
+```r
+citation("ladseir")
+```
+
+## License
+
+This project is distributed under the GNU General Public License, version 3 or later.

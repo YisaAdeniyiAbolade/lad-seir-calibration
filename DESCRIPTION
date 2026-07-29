@@ -1,0 +1,39 @@
+Package: ladseir
+Title: Robust LAD and LSQ Calibration of Time-Varying SEIR Models
+Version: 0.1.0
+Authors@R: c(
+    person("Yisa", "Abolade",
+           email = "298893977+YisaAdeniyiAbolade@users.noreply.github.com",
+           role = c("aut", "cre")),
+    person("Yichuan", "Zhao", role = "aut"),
+    person("Gerardo", "Chowell", role = "aut")
+    )
+Description: Implements time-varying susceptible-exposed-infectious-removed
+    (SEIR) models for reporting-interval incidence using least absolute
+    deviations (LAD) or least squares (LSQ). Includes cosine turning-point,
+    exponential, and logistic-decline transmission functions, constrained
+    multistart estimation, simulation, forecasting, predictive intervals,
+    and diagnostic tools. The package accompanies the manuscript
+    "Robust Sensitivity Analysis for Time-Varying SEIR Calibration: Least
+    Absolute Deviations, Epidemic Phase, and Synthetic Ebola Forecasting".
+License: GPL (>= 3)
+Encoding: UTF-8
+Depends:
+    R (>= 4.1.0)
+Imports:
+    deSolve,
+    graphics,
+    grDevices,
+    parallel,
+    stats,
+    tools,
+    utils
+Suggests:
+    knitr,
+    rmarkdown,
+    testthat (>= 3.0.0)
+VignetteBuilder: knitr
+Config/testthat/edition: 3
+URL: https://github.com/YisaAdeniyiAbolade/lad-seir-calibration
+BugReports: https://github.com/YisaAdeniyiAbolade/lad-seir-calibration/issues
+Roxygen: list(markdown = TRUE)

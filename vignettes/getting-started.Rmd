@@ -1,0 +1,100 @@
+---
+title: "Getting Started with ladseir"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Getting Started with ladseir}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", eval = FALSE)
+```
+
+## Overview
+
+`ladseir` calibrates time-varying SEIR models to reporting-interval incidence using least absolute deviations (LAD) or least squares (LSQ). It provides a documented interface to the estimation, simulation, forecasting, and diagnostic methods used in the accompanying reproducibility study.
+
+## Load a RAPIDD scenario
+
+```{r}
+library(ladseir)
+data <- ladseir_example_data(1)
+head(data)
+```
+
+## Fit a model
+
+```{r}
+training <- data[1:20, ]
+
+settings <- ladseir_settings(
+  population = 4499621,
+  starting_values = 3,
+  maximum_iterations = 1000
+)
+
+fit <- fit_lad_seir(
+  observed = training$cases,
+  interval_end_times = training$interval_end_time,
+  driver = "logistic_decline",
+  loss = "LAD",
+  settings = settings,
+  seed = 20260627
+)
+
+summary(fit)
+plot(fit)
+```
+
+## Compare LAD and LSQ
+
+```{r}
+comparison <- compare_lad_lsq(
+  observed = training$cases,
+  interval_end_times = training$interval_end_time,
+  driver = "logistic_decline",
+  settings = settings,
+  seed = 20260627
+)
+
+comparison
+```
+
+Both fits use the same multistart values, preserving a paired computational comparison.
+
+## Generate forecasts
+
+```{r}
+forecast_lad_seir(
+  fit,
+  horizon = 5,
+  level = 0.95,
+  draws = 1000,
+  seed = 20260627
+)
+```
+
+## Simulate reporting-interval incidence
+
+```{r}
+parameters <- c(
+  beta0 = 0.36,
+  sigma = 1 / 7,
+  gamma = 1 / 6.5,
+  q = 0.25,
+  k = 0.08,
+  tau = 70,
+  E0 = 40,
+  I0 = 20
+)
+
+simulated <- simulate_ladseir(
+  parameters = parameters,
+  interval_end_times = seq(7, 140, by = 7),
+  population = 1000000,
+  driver = "logistic_decline",
+  size = 30,
+  seed = 1
+)
+```

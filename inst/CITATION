@@ -1,0 +1,12 @@
+bibentry(
+  bibtype = "Unpublished",
+  title = "Robust Sensitivity Analysis for Time-Varying SEIR Calibration: Least Absolute Deviations, Epidemic Phase, and Synthetic Ebola Forecasting",
+  author = c(
+    person("Yisa", "Abolade"),
+    person("Yichuan", "Zhao"),
+    person("Gerardo", "Chowell")
+  ),
+  year = "2026",
+  note = "R package and reproducibility repository",
+  url = "https://github.com/YisaAdeniyiAbolade/lad-seir-calibration"
+)

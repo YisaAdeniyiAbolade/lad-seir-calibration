@@ -1,0 +1,16 @@
+^.*\.Rproj$
+^\.Rproj\.user$
+^\.github$
+^cluster$
+^data$
+^output$
+^scripts$
+^analysis_settings\.R$
+^run_analysis\.R$
+^install_packages\.R$
+^REPRODUCIBILITY\.md$
+^RESULTS_GUIDE\.md$
+^FILE_MANIFEST_SHA256\.txt$
+^SHA256SUMS\.txt$
+^\.gitignore$
+^LICENSE$
